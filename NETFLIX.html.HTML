@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Netflix India</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background: #000;
+      color: #fff;
+    }
+    .banner {
+      background: linear-gradient(to right,blue,purple,rgb(225, 7, 90),red);
+      text-align: center;
+      padding: 15px;
+      font-weight: bold;
+    }
+
+    .banner span {
+      font-size: 18px;
+    }
+    .hero {
+      position: relative;
+      height: 60vh;
+      background: url('assets/NATFLIX background_image.jpg')no-repeat center center/cover;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      backdrop-filter: blur(2px);
+    }
+
+    .hero::before {
+      position: absolute;
+      top: 0;
+       left: 0;
+      width: 100%;
+       height: 100%;
+      background: rgba(0,0,0,0.6);
+    }
+
+    .hero h1, .hero p, .hero .email-box {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      font-size: 48px;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 20px;
+      margin-bottom: 20px;
+    }
+
+    .email-box {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .email-box input {
+      padding: 12px;
+      font-size: 16px;
+      width: 300px;
+      border: none;
+      border-radius: 4px;
+    }
+
+    .email-box button {
+      padding: 12px 20px;
+      font-size: 16px;
+      background: #e50914;
+      border: none;
+      color: #fff;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+   .email-box button:hover{
+      width:220px;
+
+    }
+    .trending {
+      padding: 40px 20px;
+    }
+
+    .trending h2 {
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .trending-container {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .trend-box {
+      width: 180px;
+      background: #111;
+      border-radius: 8px;
+      overflow: hidden;
+      text-align: center;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.4);
+    }
+    .trend-box:hover{
+        transform: scale(1.5);   
+    }
+    
+
+    .trend-box img {
+      width: 200px;
+      height: 250px;
+      object-fit: cover;
+
+  
+    }
+
+    .trend-box p {
+      padding: 10px;
+      font-weight: bold;
+    }
+    .info-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      padding: 40px 20px;
+      background: #000;
+    }
+    .info-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      padding: 40px 20px;
+      background: #000;
+    }
+
+    .info-box {
+      background: linear-gradient(135deg ,#3001b2cd, #0e013ea2, #c158897f);
+      padding: 20px;
+      border-radius: 12px;
+      width: 220px;
+      text-align: center;
+      color: #fff;
+      box-shadow:  0 0 5px rgba(105, 2, 53, 0.7);
+      transition: background-color 0.5s ease, transform 0.3s ease;
+    }
+
+    .info-box h3 {
+      margin-bottom: 10px;
+      font-size: 20px;
+    }
+
+    .info-box p {
+      font-size: 16px;
+    }
+
+    .info-box:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 40px rgba(255, 105, 180, 0.9);
+    }
+
+    .faq {
+      background: #000;
+      padding: 40px 20px;
+    }
+
+    .faq h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .faq-item {
+      background: #222;
+      margin: 10px auto;
+      padding: 15px;
+      border-radius: 6px;
+      width: 80%;
+    }
+    .footer {
+      background: #111;
+      color: #777;
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+    }
+    .footer {
+      background: #111;
+      color: #777;
+      padding: 40px 20px;
+      font-size: 14px;
+    }
+
+    .footer p {
+      margin-bottom: 20px;
+      text-align: center;
+      color: #ccc;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 40px;
+    }
+
+    .footer-links .column {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-links a {
+      color: #777;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <div class="banner">
+    <span>New to Netflix? Try 7 days for ₹0</span>
+  </div>
+
+  <div class="hero">
+    <h1>Unlimited movies, <br>shows, and more.</br></h1>
+    <p>Plans start at ₹149. Cancel anytime.</p>
+    <p>Ready to watch? Enter your email to start your membership.</p>
+    <div class="email-box">
+      <input type="email" placeholder="Email address">
+      <button>Try 7 Days for ₹0</button>
+    </div>
+  </div>
+
+  <div class="trending">
+    <h2>Trending Now</h2>
+    <div class="trending-container">
+      <div class="trend-box">
+        <img src="https://m.media-amazon.com/images/M/MV5BMGUzOWE4NDItNzAxYy00M2VkLWFiNDEtNjczZTQ2Nzg5YmVhXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" alt="musafir cafe" >
+        <p>Musafir Cafe</p>
+      </div>
+      <div class="trend-box">
+        <img src="https://d3lzcn6mbbadaf.cloudfront.net/media/details/ANI-20260203163758.jpg" alt="lockup" width="200px">
+        <p>Lock Upp</p>
+      </div>
+      <div class="trend-box">
+        <img src="https://static1.srcdn.com/wordpress/wp-content/uploads/2025/06/03112487_poster_w780.jpg" alt="Stranger things">
+        <p>Stranger things</p>
+      </div>
+      <div class="trend-box">
+        <img src="https://m.media-amazon.com/images/M/MV5BMDZiNzAwZTQtYWIwMC00ODA0LWJiOGMtZTgzZGYzYzMxMDNiXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" alt="Toxic">
+        <p>Toxic</p>
+      </div>
+      <div class="trend-box">
+        <img src="https://images.justwatch.com/poster/347224628/s718/raakh.jpg" alt="raakh">
+        <p>RAAKH</P>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-container">
+    <div class="info-box">
+      <h3>Enjoy on your TV</h3>
+      <p>Watch on smart TVs, PlayStation, Xbox, Chromecast, Apple TV, Blu-ray players and more.</p>
+    </div>
+    <div class="info-box">
+      <h3>Download to watch offline</h3>
+      <p>Save your favourites easily and always have something to watch.</p>
+    </div>
+    <div class="info-box">
+      <h3>Watch everywhere</h3>
+      <p>Stream unlimited movies and TV shows on your phone, tablet, laptop, and TV.</p>
+    </div>
+    <div class="info-box">
+      <h3>Create profiles for kids</h3>
+      <p>Send kids on adventures with their favourite characters in a space made just for them.</p>
+    </div>
+  </div>
+
+  <div class="faq">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">What is Netflix?</div>
+    <div class="faq-item">How much does Netflix cost?</div>
+    <div class="faq-item">Where can I watch?</div>
+    <div class="faq-item">How do I cancel?</div>
+    <div class="faq-item">What can I watch on Netflix?</div>
+    <div class="faq-item">Is Netflix good for kids?</div>
+  </div>
+
+    <div class="footer">
+    Netflix India © 2026 | Contact: 000-800-919-1743
+  </div>
+
+  <div class="footer">
+    <p>Questions? Call <a href="tel:0008009191743">000-800-919-1743</a></p>
+    
+    <div class="footer-links">
+      <div class="column">
+        <a href="#">FAQ</a>
+        <a href="#">Investor Relations</a>
+        <a href="#">Privacy</a>
+        <a href="#">Speed Test</a>
+      </div>
+      <div class="column">
+        <a href="#">Help Centre</a>
+        <a href="#">Jobs</a>
+        <a href="#">Cookie Preferences</a>
+        <a href="#">Legal Notices</a>
+      </div>
+      <div class="column">
+        <a href="#">Account</a>
+        <a href="#">Ways to Watch</a>
+        <a href="#">Corporate Information</a>
+        <a href="#">Only on Netflix</a>
+      </div>
+      <div class="column">
+        <a href="#">Media Centre</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Contact Us</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
